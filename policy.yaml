@@ -1,0 +1,17 @@
+default: ALLOW
+rules:
+  - pattern: "rm -rf"
+    action: ASK
+    reason: "Recursive forced deletion"
+  - pattern: "git push.*--force|git push.*-f"
+    action: ASK
+    reason: "Force push overwrites remote history"
+  - pattern: "git reset --hard"
+    action: ASK
+    reason: "Discards uncommitted changes"
+  - pattern: "curl.*\\|.*sh|wget.*\\|.*sh"
+    action: DENY
+    reason: "Piped remote script execution"
+  - pattern: "chmod 777"
+    action: ASK
+    reason: "Overly permissive file permissions"
