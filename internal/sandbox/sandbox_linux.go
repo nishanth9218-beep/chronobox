@@ -33,10 +33,10 @@ func (r *linuxRunner) WrapCommand(cmd []string) (*exec.Cmd, func(), error) {
 
 	args := []string{
 		"--ro-bind", "/", "/",
-		"--bind", r.cfg.WorkspaceDir, r.cfg.WorkspaceDir,
 		"--dev", "/dev",
 		"--proc", "/proc",
 		"--tmpfs", "/tmp",
+		"--bind", r.cfg.WorkspaceDir, r.cfg.WorkspaceDir,
 	}
 
 	if home, err := os.UserHomeDir(); err == nil {
